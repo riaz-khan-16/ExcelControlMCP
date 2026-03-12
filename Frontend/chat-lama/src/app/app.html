@@ -1,0 +1,33 @@
+
+<div class="page-center">
+<div class="chat-container">
+  <div class="chat-header">
+    Chat with LLama
+  </div>
+
+  <div class="chat-body">
+    <div *ngFor="let chat of chatHistory" class="chat-row">
+      
+      <div class="message user-message">
+        <span class="avatar">👤</span>
+        <div class="bubble">{{ chat.user }}</div>
+      </div>
+
+      <div class="message bot-message">
+        <span class="avatar">🤖</span>
+        <div class="bubble">{{ chat.bot }}</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="chat-input">
+    <input
+      [(ngModel)]="userMessage"
+      placeholder="Type a message..."
+      (keyup.enter)="sendMessage()"
+    />
+    <button (click)="sendMessage()">Send</button>
+  </div>
+</div>
+</div>

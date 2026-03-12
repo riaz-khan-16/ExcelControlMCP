@@ -1,0 +1,41 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "basics/1.0.0": {
+        "dependencies": {
+          "SpreadsheetGear": "9.3.68"
+        },
+        "runtime": {
+          "basics.dll": {}
+        }
+      },
+      "SpreadsheetGear/9.3.68": {
+        "runtime": {
+          "lib/net6.0/SpreadsheetGear.dll": {
+            "assemblyVersion": "9.3.68.102",
+            "fileVersion": "9.3.68.102"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "basics/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "SpreadsheetGear/9.3.68": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-4Y0YzWzIcXFTWxrnhdr45U+onVTmuAz/8iU/4Xh73iLYLEs65DYXX4crnOGU8cijuizZ0Vh1z0P1vAqPrhjVGA==",
+      "path": "spreadsheetgear/9.3.68",
+      "hashPath": "spreadsheetgear.9.3.68.nupkg.sha512"
+    }
+  }
+}

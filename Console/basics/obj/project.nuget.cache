@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "osmgn0fK9Kg=",
+  "success": true,
+  "projectFilePath": "C:\\WorkMy\\TemplateAutomation\\Console\\basics\\basics.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\riaz.khan\\.nuget\\packages\\spreadsheetgear\\9.3.68\\spreadsheetgear.9.3.68.nupkg.sha512"
+  ],
+  "logs": []
+}

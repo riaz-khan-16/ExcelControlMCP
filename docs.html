@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TemplateAutomation — Documentation</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #0d1117;
+      --bg2:       #161b22;
+      --bg3:       #21262d;
+      --border:    #30363d;
+      --text:      #e6edf3;
+      --muted:     #8b949e;
+      --accent:    #58a6ff;
+      --accent2:   #3fb950;
+      --accent3:   #d2a8ff;
+      --accent4:   #ffa657;
+      --danger:    #f85149;
+      --pill-bg:   #1f2937;
+      --code-bg:   #161b22;
+      --sidebar-w: 260px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* ── SIDEBAR ── */
+    nav {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      background: var(--bg2);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 28px 0;
+      flex-shrink: 0;
+    }
+
+    nav .nav-logo {
+      padding: 0 20px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    nav .nav-logo span {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    nav ul { list-style: none; }
+    nav ul li a {
+      display: block;
+      padding: 7px 20px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      border-left: 3px solid transparent;
+      transition: color .15s, border-color .15s, background .15s;
+    }
+    nav ul li a:hover {
+      color: var(--text);
+      background: var(--bg3);
+      border-left-color: var(--accent);
+    }
+    nav ul li a.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+    }
+    nav .nav-group-label {
+      padding: 16px 20px 4px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      max-width: 960px;
+      padding: 48px 56px;
+      overflow-x: hidden;
+    }
+
+    /* ── HERO ── */
+    .hero { margin-bottom: 56px; }
+    .hero h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+    .hero h1 span { color: var(--accent); }
+    .hero p { color: var(--muted); font-size: 1.05rem; margin-bottom: 20px; max-width: 680px; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--pill-bg);
+      border: 1px solid var(--border);
+    }
+    .badge.blue  { border-color: #1f6feb; color: var(--accent); }
+    .badge.green { border-color: #238636; color: var(--accent2); }
+    .badge.purple{ border-color: #6e40c9; color: var(--accent3); }
+    .badge.orange{ border-color: #9e6a03; color: var(--accent4); }
+    .badge .dot  { width: 8px; height: 8px; border-radius: 50%; }
+    .badge.blue .dot   { background: var(--accent); }
+    .badge.green .dot  { background: var(--accent2); }
+    .badge.purple .dot { background: var(--accent3); }
+    .badge.orange .dot { background: var(--accent4); }
+
+    /* ── SECTIONS ── */
+    section { margin-bottom: 64px; scroll-margin-top: 24px; }
+    section h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 28px;
+    }
+    section h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 24px 0 10px;
+    }
+    p { color: var(--muted); margin-bottom: 12px; }
+    strong { color: var(--text); }
+
+    /* ── ARCHITECTURE SVG ── */
+    .arch-wrap {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 32px 24px;
+      overflow-x: auto;
+    }
+    .arch-wrap svg { display: block; margin: 0 auto; }
+
+    /* ── FILE TREE ── */
+    .tree {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px 24px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 13px;
+      line-height: 1.9;
+      overflow-x: auto;
+    }
+    .tree .dir  { color: var(--accent); font-weight: 600; }
+    .tree .file { color: var(--text); }
+    .tree .ann  { color: var(--muted); font-style: italic; }
+    .tree .indent { padding-left: 20px; display: block; }
+
+    /* ── CARDS ── */
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      transition: border-color .2s;
+    }
+    .card:hover { border-color: var(--accent); }
+    .card .card-icon { font-size: 1.5rem; margin-bottom: 10px; }
+    .card h3 { font-size: 1rem; font-weight: 600; color: var(--text); margin: 0 0 8px; }
+    .card p  { font-size: 13px; color: var(--muted); margin: 0; }
+    .card .pill {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 2px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    /* ── ENDPOINT TABLE ── */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    thead th {
+      background: var(--bg3);
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+    }
+    tbody tr { border-bottom: 1px solid var(--border); }
+    tbody tr:hover { background: var(--bg2); }
+    tbody td { padding: 11px 14px; color: var(--text); vertical-align: top; }
+    .method {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 5px;
+      font-weight: 700;
+      font-size: 12px;
+      font-family: monospace;
+    }
+    .method.get  { background: #0d3349; color: #58a6ff; }
+    .method.post { background: #1a3a1a; color: var(--accent2); }
+    td code, p code, li code {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 12.5px;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      color: var(--accent3);
+    }
+
+    /* ── TOOL CARDS ── */
+    .tool-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 14px;
+    }
+    .tool-card .tool-name {
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      margin-bottom: 6px;
+    }
+    .tool-card .tool-desc { color: var(--muted); font-size: 13.5px; margin-bottom: 12px; }
+    .tool-card .tool-params { font-size: 13px; }
+    .tool-card .param-label { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; margin-bottom: 4px; }
+    .param-row { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; }
+    .param-name { font-family: monospace; color: var(--accent3); }
+    .param-type { font-family: monospace; color: var(--accent4); font-size: 12px; }
+    .param-desc { color: var(--muted); font-size: 13px; }
+    .return-row { margin-top: 10px; }
+
+    /* ── FLOW STEPS ── */
+    .flow-steps { list-style: none; counter-reset: step; }
+    .flow-steps li {
+      counter-increment: step;
+      display: flex;
+      gap: 16px;
+      margin-bottom: 18px;
+      align-items: flex-start;
+    }
+    .flow-steps li::before {
+      content: counter(step);
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .flow-steps li .step-body strong { color: var(--text); display: block; margin-bottom: 2px; }
+    .flow-steps li .step-body span { color: var(--muted); font-size: 13.5px; }
+
+    /* ── CODE BLOCKS ── */
+    .code-block {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 20px;
+      margin: 10px 0;
+      font-family: "SFMono-Regular", Consolas, monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      position: relative;
+    }
+    .code-block .kw  { color: #ff7b72; }
+    .code-block .str { color: #a5d6ff; }
+    .code-block .cm  { color: var(--muted); font-style: italic; }
+    .code-block .fn  { color: #d2a8ff; }
+    .code-block .num { color: #ffa657; }
+    .code-block .attr{ color: var(--accent2); }
+
+    /* ── SETUP STEPS ── */
+    .setup-step {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+    .setup-step .step-num {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .setup-step .step-content strong { color: var(--text); display: block; margin-bottom: 6px; }
+    .setup-step .step-content .cmd {
+      font-family: monospace;
+      font-size: 13px;
+      color: var(--accent2);
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 14px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+
+    /* ── CONFIG TABLE ── */
+    .config-row {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: flex-start;
+    }
+    .config-row .cfg-key { color: var(--accent4); font-family: monospace; font-size: 13px; font-weight: 600; min-width: 180px; }
+    .config-row .cfg-val { color: var(--muted); font-size: 13px; }
+    .config-row .cfg-note { width: 100%; font-size: 12.5px; color: var(--muted); margin-top: 4px; }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+    @media (max-width: 768px) {
+      nav { display: none; }
+      main { padding: 28px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════════════════ SIDEBAR ══════════════════════════════ -->
+<nav id="sidebar">
+  <div class="nav-logo"><span>TemplateAutomation</span></div>
+  <ul>
+    <li><a href="#overview">Overview</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#structure">Project Structure</a></li>
+    <div class="nav-group-label">Components</div>
+    <li><a href="#components">Layer Overview</a></li>
+    <li><a href="#endpoints">API Endpoints</a></li>
+    <li><a href="#tools">MCP Tools</a></li>
+    <div class="nav-group-label">Guides</div>
+    <li><a href="#flow">Chat Flow</a></li>
+    <li><a href="#setup">Quick Start</a></li>
+    <li><a href="#config">Configuration</a></li>
+  </ul>
+</nav>
+
+<!-- ══════════════════════════════ MAIN ══════════════════════════════ -->
+<main>
+
+  <!-- HERO -->
+  <div class="hero" id="overview">
+    <h1>Template<span>Automation</span></h1>
+    <p>
+      A full-stack AI chatbot template demonstrating how to connect a locally-running LLM
+      (Ollama) with custom tools via the <strong>Model Context Protocol (MCP)</strong>,
+      orchestrated through an <strong>ASP.NET Core Web API</strong> and served by an
+      <strong>Angular</strong> browser UI.
+    </p>
+    <div class="badges">
+      <span class="badge orange"><span class="dot"></span>Ollama · llama3.2:3b</span>
+      <span class="badge blue"><span class="dot"></span>MCP · ModelContextProtocol</span>
+      <span class="badge green"><span class="dot"></span>.NET 8 / .NET 10</span>
+      <span class="badge purple"><span class="dot"></span>Angular 21</span>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <h2>Architecture</h2>
+    <p>The MCP-enabled path launches the MCP Server as a subprocess (STDIO transport). The Web API asks it for available tools, then passes those tools alongside the user message to Ollama. When Ollama decides to call a tool, the Web API invokes it through the MCP client and feeds the result back to Ollama for a final human-readable reply.</p>
+    <div class="arch-wrap">
+      <svg width="820" height="300" viewBox="0 0 820 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+        <!-- Browser -->
+        <rect x="20" y="110" width="130" height="80" rx="10" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+        <text x="85" y="143" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">Browser</text>
+        <text x="85" y="160" text-anchor="middle" fill="#8b949e" font-size="11">Angular UI</text>
+        <text x="85" y="176" text-anchor="middle" fill="#8b949e" font-size="10">chat-ui / chat-lama</text>
+
+        <!-- Arrow: Browser → WebAPI -->
+        <line x1="150" y1="150" x2="228" y2="150" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="189" y="143" text-anchor="middle" fill="#8b949e" font-size="10">HTTP POST</text>
+
+        <!-- WebAPI -->
+        <rect x="230" y="90" width="150" height="120" rx="10" fill="#161b22" stroke="#1f6feb" stroke-width="1.5"/>
+        <text x="305" y="120" text-anchor="middle" fill="#58a6ff" font-size="13" font-weight="700">Web API</text>
+        <text x="305" y="138" text-anchor="middle" fill="#8b949e" font-size="11">ASP.NET Core</text>
+        <text x="305" y="155" text-anchor="middle" fill="#8b949e" font-size="10">.NET 8</text>
+        <text x="305" y="172" text-anchor="middle" fill="#3fb950" font-size="10">POST /Chat</text>
+        <text x="305" y="188" text-anchor="middle" fill="#8b949e" font-size="10">POST /Chatlama</text>
+
+        <!-- Arrow: WebAPI → MCP Server (down) -->
+        <line x1="305" y1="210" x2="305" y2="248" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="327" y="233" fill="#8b949e" font-size="10">STDIO</text>
+
+        <!-- MCP Server -->
+        <rect x="210" y="250" width="190" height="40" rx="8" fill="#161b22" stroke="#6e40c9" stroke-width="1.5"/>
+        <text x="305" y="268" text-anchor="middle" fill="#d2a8ff" font-size="12" font-weight="700">MCP Server</text>
+        <text x="305" y="282" text-anchor="middle" fill="#8b949e" font-size="10">.NET 10 · STDIO transport</text>
+
+        <!-- Arrow: WebAPI → Ollama -->
+        <line x1="380" y1="150" x2="458" y2="150" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="419" y="143" text-anchor="middle" fill="#8b949e" font-size="10">Chat + Tools</text>
+
+        <!-- Ollama -->
+        <rect x="460" y="90" width="150" height="120" rx="10" fill="#161b22" stroke="#9e6a03" stroke-width="1.5"/>
+        <text x="535" y="120" text-anchor="middle" fill="#ffa657" font-size="13" font-weight="700">Ollama</text>
+        <text x="535" y="138" text-anchor="middle" fill="#8b949e" font-size="11">llama3.2:3b</text>
+        <text x="535" y="155" text-anchor="middle" fill="#8b949e" font-size="10">localhost:11434</text>
+        <text x="535" y="175" text-anchor="middle" fill="#8b949e" font-size="10">Function-calling</text>
+        <text x="535" y="191" text-anchor="middle" fill="#8b949e" font-size="10">LLM inference</text>
+
+        <!-- Arrow: Ollama → Tools box -->
+        <line x1="610" y1="150" x2="668" y2="150" stroke="#30363d" stroke-width="1.5" marker-end="url(#arr)"/>
+        <text x="639" y="143" text-anchor="middle" fill="#8b949e" font-size="10">Tool call</text>
+
+        <!-- Tools -->
+        <rect x="670" y="90" width="140" height="120" rx="10" fill="#161b22" stroke="#238636" stroke-width="1.5"/>
+        <text x="740" y="120" text-anchor="middle" fill="#3fb950" font-size="13" font-weight="700">MCP Tools</text>
+        <text x="740" y="140" text-anchor="middle" fill="#8b949e" font-size="11">GetDayOfWeek()</text>
+        <text x="740" y="157" text-anchor="middle" fill="#8b949e" font-size="11">TaxTool(income)</text>
+        <text x="740" y="178" text-anchor="middle" fill="#8b949e" font-size="10">Registered via</text>
+        <text x="740" y="193" text-anchor="middle" fill="#8b949e" font-size="10">[McpServerTool]</text>
+
+        <!-- Return arrow: Tools → WebAPI (curved, top) -->
+        <path d="M740 90 Q740 30 535 30 Q380 30 305 90" fill="none" stroke="#30363d" stroke-width="1.5" stroke-dasharray="5,3" marker-end="url(#arr)"/>
+        <text x="535" y="22" text-anchor="middle" fill="#8b949e" font-size="10">Tool result → final reply</text>
+
+        <!-- Arrowhead marker -->
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="#30363d"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PROJECT STRUCTURE -->
+  <section id="structure">
+    <h2>Project Structure</h2>
+    <div class="tree">
+      <span class="dir">TemplateAutomation/</span>
+      <span class="indent"><span class="file">README.md</span>  <span class="ann">— quick-start running steps</span></span>
+      <span class="indent"><span class="file">docs.html</span>  <span class="ann">— this documentation page</span></span>
+      <span class="indent"></span>
+      <span class="indent"><span class="dir">MCPServer/</span>  <span class="ann">— MCP Server layer (.NET 10)</span></span>
+      <span class="indent"><span class="indent"><span class="dir">MCPServer/</span>  <span class="ann">— STDIO-transport MCP server</span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="file">Program.cs</span>  <span class="ann">— entry point, starts server on STDIO</span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="dir">Tools/</span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="indent"><span class="file">CustomTools.cs</span>  <span class="ann">— GetDayOfWeek, TaxTool</span></span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="indent"><span class="file">Models.cs</span>     <span class="ann">— User, Project, TaskItem</span></span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="indent"><span class="file">Services.cs</span>   <span class="ann">— CreateProjectAsync, RegisterAsync</span></span></span></span></span>
+      <span class="indent"><span class="indent"><span class="dir">MCPServer-WebSocket/</span>  <span class="ann">— alternative variant</span></span></span>
+      <span class="indent"></span>
+      <span class="indent"><span class="dir">WebAPI/</span>  <span class="ann">— backend orchestrator (.NET 8)</span></span>
+      <span class="indent"><span class="indent"><span class="dir">MediumWebAPI/</span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="file">Program.cs</span>  <span class="ann">— CORS, Swagger, controller registration</span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="dir">Controllers/</span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="indent"><span class="file">Chat.cs</span>           <span class="ann">— MCP-enabled chat endpoint</span></span></span></span></span>
+      <span class="indent"><span class="indent"><span class="indent"><span class="indent"><span class="file">ChatWithOutMcp.cs</span> <span class="ann">— plain Ollama chat endpoint</span></span></span></span></span>
+      <span class="indent"></span>
+      <span class="indent"><span class="dir">Frontend/</span></span>
+      <span class="indent"><span class="indent"><span class="dir">chat-ui/</span>    <span class="ann">— Angular app → /Chat (MCP-enabled)</span></span></span>
+      <span class="indent"><span class="indent"><span class="dir">chat-lama/</span>  <span class="ann">— Angular app → /Chatlama (plain Ollama)</span></span></span>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <h2>Components</h2>
+    <div class="card-grid">
+      <div class="card">
+        <div class="card-icon">🔧</div>
+        <h3>MCP Server</h3>
+        <p>Runs as a .NET 10 console application. Exposes custom tools over STDIO transport. The Web API spawns it as a subprocess and communicates via stdin/stdout using the MCP protocol.</p>
+        <span class="pill">.NET 10</span>
+        <span class="pill">STDIO transport</span>
+        <span class="pill">ModelContextProtocol 0.1.0-preview.4</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌐</div>
+        <h3>Web API</h3>
+        <p>ASP.NET Core .NET 8 app. Acts as the orchestrator — creates the MCP client, wraps Ollama, lists tools, sends messages, and handles tool-call routing. CORS is enabled for Angular dev ports.</p>
+        <span class="pill">.NET 8</span>
+        <span class="pill">Swagger UI</span>
+        <span class="pill">Microsoft.Extensions.AI.Ollama</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">💬</div>
+        <h3>chat-ui (Angular)</h3>
+        <p>Angular 21 app using signals. POSTs user messages to <code>/Chat</code> (MCP-enabled). The LLM can invoke registered tools before returning a reply. Runs on port 4200.</p>
+        <span class="pill">Angular 21</span>
+        <span class="pill">TypeScript 5.9</span>
+        <span class="pill">port 4200</span>
+      </div>
+      <div class="card">
+        <div class="card-icon">🦙</div>
+        <h3>chat-lama (Angular)</h3>
+        <p>Simplified Angular app. POSTs user messages to <code>/Chatlama</code> — plain Ollama chat with no MCP tool-calling. Good baseline for comparing plain vs. tool-augmented LLM responses.</p>
+        <span class="pill">Angular 21</span>
+        <span class="pill">no tool-calling</span>
+        <span class="pill">port 4300</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- API ENDPOINTS -->
+  <section id="endpoints">
+    <h2>API Endpoints</h2>
+    <p>Base URL: <code>https://localhost:7101</code> &nbsp;·&nbsp; Swagger UI available at <code>/swagger</code> in development.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Path</th>
+            <th>Description</th>
+            <th>Request Body</th>
+            <th>Response</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td><code>/Chat</code></td>
+            <td>Returns in-memory chat history</td>
+            <td>—</td>
+            <td><code>[{ user, bot }]</code></td>
+          </tr>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td><code>/Chat</code></td>
+            <td><strong>MCP-enabled chat.</strong> Creates MCP client + Ollama client, lists tools, sends message + tools to LLM. Detects generic greetings and disables tool mode for them.</td>
+            <td><code>"string"</code> (JSON string body)</td>
+            <td><code>{ reply: string }</code></td>
+          </tr>
+          <tr>
+            <td><span class="method get">GET</span></td>
+            <td><code>/Chatlama</code></td>
+            <td>Returns in-memory chat history</td>
+            <td>—</td>
+            <td><code>[{ user, bot }]</code></td>
+          </tr>
+          <tr>
+            <td><span class="method post">POST</span></td>
+            <td><code>/Chatlama</code></td>
+            <td><strong>Plain Ollama chat.</strong> No MCP. Sends message directly to Ollama with a simple system prompt. No tool-calling.</td>
+            <td><code>"string"</code> (JSON string body)</td>
+            <td><code>{ reply: string }</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>System Prompt (MCP-enabled)</h3>
+    <div class="code-block">
+<span class="str">"You are a helpful AI assistant.
+
+Rules:
+- For greetings, small talk, or generic questions, ALWAYS reply with normal text.
+- Do NOT call any tool for generic questions or explanations.
+- Use a tool ONLY when the question explicitly requires external, real-time, or authoritative data.
+- If no tool is required, answer directly in plain text.
+- Never expose tool calls, JSON, or internal reasoning.
+- If a tool is used, respond only with the final human-readable answer."</span>
+    </div>
+
+    <h3>Greeting Detection (Regex)</h3>
+    <p>Generic greetings bypass tool-calling. The regex matches:</p>
+    <div class="code-block">
+<span class="fn">Regex</span>.<span class="fn">IsMatch</span>(message, <span class="str">@"^(hi|hello|hey|assalamu alaikum|how are you|who are you)\b"</span>, <span class="attr">RegexOptions</span>.IgnoreCase)
+    </div>
+    <p>When matched, <code>ToolMode</code> is set to <code>ChatToolMode.None</code>; otherwise <code>ChatToolMode.Auto</code>.</p>
+  </section>
+
+  <!-- MCP TOOLS -->
+  <section id="tools">
+    <h2>MCP Tools Reference</h2>
+    <p>Tools are registered in <code>MCPServer/MCPServer/Tools/CustomTools.cs</code> using the <code>[McpServerTool]</code> attribute. They are auto-discovered from the assembly at startup.</p>
+
+    <div class="tool-card">
+      <div class="tool-name">GetDayOfWeek()</div>
+      <div class="tool-desc">Returns the name of the current day of the week.</div>
+      <div class="tool-params">
+        <div class="param-label">Parameters</div>
+        <div class="param-row"><span class="param-name">—</span><span class="param-desc">No parameters required</span></div>
+        <div class="return-row">
+          <div class="param-label">Returns</div>
+          <div class="param-row">
+            <span class="param-type">string</span>
+            <span class="param-desc">e.g. <code>"Today is Wednesday."</code></span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top:14px">
+<span class="kw">[McpServerTool,</span> <span class="fn">Description</span>(<span class="str">"Get the current day of the week"</span>)]
+<span class="kw">public static string</span> <span class="fn">GetDayOfWeek</span>()
+{
+    <span class="kw">var</span> today = DateTime.Now.ToString(<span class="str">"dddd"</span>);
+    <span class="kw">return</span> <span class="str">$"Today is {today}."</span>;
+}
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-name">TaxTool(income)</div>
+      <div class="tool-desc">Calculates income tax. Takes gross income as input and returns the tax amount (income ÷ 3).</div>
+      <div class="tool-params">
+        <div class="param-label">Parameters</div>
+        <div class="param-row">
+          <span class="param-name">income</span>
+          <span class="param-type">int</span>
+          <span class="param-desc">Gross income amount</span>
+        </div>
+        <div class="return-row">
+          <div class="param-label">Returns</div>
+          <div class="param-row">
+            <span class="param-type">string</span>
+            <span class="param-desc">e.g. <code>"Your Tax is 10000."</code></span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top:14px">
+<span class="kw">[McpServerTool,</span> <span class="fn">Description</span>(<span class="str">"Calculate your income tax. Take the income as input and give tax amount as result"</span>)]
+<span class="kw">public static string</span> <span class="fn">TaxTool</span>(<span class="kw">int</span> income)
+{
+    <span class="kw">var</span> tax = income / <span class="num">3</span>;
+    <span class="kw">return</span> <span class="str">$"Your Tax is  {tax}."</span>;
+}
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-name">CreateExcelSheet(fileName)</div>
+      <div class="tool-desc">Creates a blank <strong>.xlsx</strong> Excel file using <strong>SpreadsheetGear</strong> and saves it to the <code>Templates/</code> folder in the project root. Only the file name is required — nothing else.</div>
+      <div class="tool-params">
+        <div class="param-label">Parameters</div>
+        <div class="param-row" style="margin-bottom:6px">
+          <span class="param-name">fileName</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">Name of the file to create, e.g. <code>"report"</code> or <code>"report.xlsx"</code>. The <code>.xlsx</code> extension is appended automatically if omitted.</span>
+        </div>
+        <div class="return-row">
+          <div class="param-label">Returns</div>
+          <div class="param-row">
+            <span class="param-type">string</span>
+            <span class="param-desc">Full path of the saved file on success, or an error message on failure.</span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top:14px">
+<span class="kw">[McpServerTool,</span> <span class="fn">Description</span>(<span class="str">"Create a blank Excel (.xlsx) file in the project's Templates folder. ..."</span>)]
+<span class="kw">public static string</span> <span class="fn">CreateExcelSheet</span>(<span class="kw">string</span> fileName)
+{
+    <span class="kw">var</span> templatesDir = <span class="fn">ResolveTemplatesFolder</span>(AppContext.BaseDirectory);
+
+    <span class="kw">if</span> (!fileName.<span class="fn">EndsWith</span>(<span class="str">".xlsx"</span>, StringComparison.OrdinalIgnoreCase))
+        fileName += <span class="str">".xlsx"</span>;
+
+    <span class="kw">var</span> filePath = Path.<span class="fn">Combine</span>(templatesDir, fileName);
+
+    <span class="kw">var</span> workbook = Factory.<span class="fn">GetWorkbook</span>();
+    workbook.<span class="fn">SaveAs</span>(filePath, FileFormat.OpenXMLWorkbook);
+
+    <span class="kw">return</span> <span class="str">$"Excel file created successfully at: {filePath}"</span>;
+}
+      </div>
+
+      <div style="margin-top:16px">
+        <div class="param-label" style="margin-bottom:8px">Example LLM prompt</div>
+        <div class="code-block"><span class="str">"Create an Excel file called sales_report"</span></div>
+        <div class="param-label" style="margin-top:12px;margin-bottom:8px">What Ollama sends to the tool</div>
+        <div class="code-block">{
+  <span class="attr">"fileName"</span>: <span class="str">"sales_report"</span>
+}</div>
+        <div class="param-label" style="margin-top:12px;margin-bottom:8px">Tool response</div>
+        <div class="code-block"><span class="str">"Excel file created successfully at: C:\WorkMy\TemplateAutomation\Templates\sales_report.xlsx"</span></div>
+      </div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-name">AddTabToExcelSheet(fileName, tabName)</div>
+      <div class="tool-desc">Opens an existing <strong>.xlsx</strong> file from the <code>Templates/</code> folder and adds a new worksheet tab with the given name. Fails with a descriptive message if the file does not exist or if a tab with that name is already present.</div>
+      <div class="tool-params">
+        <div class="param-label">Parameters</div>
+        <div class="param-row" style="margin-bottom:6px">
+          <span class="param-name">fileName</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">Name of the existing file, e.g. <code>"report"</code> or <code>"report.xlsx"</code>. The <code>.xlsx</code> extension is appended automatically if omitted.</span>
+        </div>
+        <div class="param-row" style="margin-bottom:6px">
+          <span class="param-name">tabName</span>
+          <span class="param-type">string</span>
+          <span class="param-desc">Name for the new worksheet tab, e.g. <code>"Summary"</code>.</span>
+        </div>
+        <div class="return-row">
+          <div class="param-label">Returns</div>
+          <div class="param-row">
+            <span class="param-type">string</span>
+            <span class="param-desc">Success message, or a descriptive error if the file is missing or the tab already exists.</span>
+          </div>
+        </div>
+      </div>
+      <div class="code-block" style="margin-top:14px">
+<span class="kw">[McpServerTool,</span> <span class="fn">Description</span>(<span class="str">"Add a new tab (worksheet) to an existing Excel file in the Templates folder..."</span>)]
+<span class="kw">public static string</span> <span class="fn">AddTabToExcelSheet</span>(<span class="kw">string</span> fileName, <span class="kw">string</span> tabName)
+{
+    <span class="kw">var</span> filePath = Path.<span class="fn">Combine</span>(<span class="fn">ResolveTemplatesFolder</span>(AppContext.BaseDirectory), fileName);
+
+    <span class="kw">if</span> (!File.<span class="fn">Exists</span>(filePath))
+        <span class="kw">return</span> <span class="str">$"File not found: {filePath}. Use CreateExcelSheet first."</span>;
+
+    <span class="kw">var</span> workbook   = Factory.<span class="fn">GetWorkbookSet</span>().Workbooks.<span class="fn">Open</span>(filePath);
+    <span class="kw">var</span> worksheets = workbook.Worksheets;
+
+    <span class="cm">// Guard: reject duplicate tab names</span>
+    <span class="kw">for</span> (<span class="kw">int</span> i = <span class="num">0</span>; i &lt; worksheets.Count; i++)
+        <span class="kw">if</span> (worksheets[i].Name.<span class="fn">Equals</span>(tabName, StringComparison.OrdinalIgnoreCase))
+            <span class="kw">return</span> <span class="str">$"A tab named '{tabName}' already exists."</span>;
+
+    worksheets.<span class="fn">Add</span>().Name = tabName;
+    workbook.<span class="fn">SaveAs</span>(filePath, FileFormat.OpenXMLWorkbook);
+
+    <span class="kw">return</span> <span class="str">$"Tab '{tabName}' added successfully to '{fileName}'."</span>;
+}
+      </div>
+      <div style="margin-top:16px">
+        <div class="param-label" style="margin-bottom:8px">Example LLM prompt</div>
+        <div class="code-block"><span class="str">"Add a tab called Summary to report.xlsx"</span></div>
+        <div class="param-label" style="margin-top:12px;margin-bottom:8px">What Ollama sends to the tool</div>
+        <div class="code-block">{
+  <span class="attr">"fileName"</span>: <span class="str">"report.xlsx"</span>,
+  <span class="attr">"tabName"</span>:  <span class="str">"Summary"</span>
+}</div>
+        <div class="param-label" style="margin-top:12px;margin-bottom:8px">Tool response</div>
+        <div class="code-block"><span class="str">"Tab 'Summary' added successfully to 'report.xlsx'."</span></div>
+      </div>
+    </div>
+
+    <h3>Future Tools (Services.cs)</h3>
+    <p>The <code>Services.cs</code> file contains HTTP helpers prepared for future MCP tool registration, pointing to an external API at <code>https://localhost:7162</code>:</p>
+    <div class="card-grid" style="margin-top:10px">
+      <div class="card">
+        <h3>CreateProjectAsync</h3>
+        <p>POSTs to <code>/api/Projects</code>. Creates a project with <code>Name</code>, <code>Description</code>, and <code>CreatedBy</code> fields.</p>
+        <span class="pill">POST /api/Projects</span>
+      </div>
+      <div class="card">
+        <h3>RegisterAsync</h3>
+        <p>POSTs to <code>/api/Auth/register</code>. Registers a user with <code>Name</code>, <code>Email</code>, <code>Password</code>, <code>Role</code>, and <code>Department</code>.</p>
+        <span class="pill">POST /api/Auth/register</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAT FLOW -->
+  <section id="flow">
+    <h2>MCP-Enabled Chat Flow</h2>
+    <p>This is what happens on every <code>POST /Chat</code> request:</p>
+    <ol class="flow-steps">
+      <li>
+        <div class="step-body">
+          <strong>Create MCP Client</strong>
+          <span>The Web API spawns <code>MCPServer.exe</code> as a subprocess using STDIO transport. A <code>McpClientOptions</code> object identifies the client as <code>demo-client v1.0.0</code>.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Create Ollama Chat Client</strong>
+          <span>An <code>OllamaChatClient</code> is created pointing to <code>http://localhost:11434/</code> using the <code>llama3.2:3b</code> model. It is wrapped in a <code>ChatClientBuilder</code> pipeline with logging and function-invocation middleware enabled.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>List Available Tools</strong>
+          <span><code>mcpClient.ListToolsAsync()</code> queries the MCP Server for all registered <code>[McpServerTool]</code> methods and returns them as <code>AITool</code> objects compatible with the .NET AI abstraction.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Detect Greeting</strong>
+          <span>The user message is tested against a regex for generic greetings (<code>hi</code>, <code>hello</code>, <code>hey</code>, etc.). If matched, <code>ToolMode</code> is set to <code>None</code> to skip tool-calling.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Send Message + Tools to Ollama</strong>
+          <span>A message list (system prompt + user message) and <code>ChatOptions</code> (tools, temperature 0.2, max 512 tokens) are sent to <code>chatClient.GetResponseAsync()</code>. The function-invocation middleware handles tool dispatch automatically.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Tool Invocation (if needed)</strong>
+          <span>If Ollama decides a tool is needed, the middleware calls the corresponding MCP tool via the MCP Client, gets the result, and re-sends everything to Ollama for a final answer.</span>
+        </div>
+      </li>
+      <li>
+        <div class="step-body">
+          <strong>Return Reply</strong>
+          <span>The last <code>ChatRole.Assistant</code> message is extracted from the response, stored in the in-memory history list, and returned as <code>{ reply: string }</code>.</span>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <h2>Quick Start</h2>
+    <p>Follow these steps in order. Ollama and the MCP Server must be running before starting the Web API.</p>
+
+    <div class="setup-step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <strong>Install and start Ollama</strong>
+        Download Ollama from <a href="https://ollama.com" style="color:var(--accent)">ollama.com</a>, install it, then pull and run the model:
+        <div class="cmd">ollama run llama3.2:3b</div>
+        <p style="margin-top:8px;font-size:13px">Ollama will listen on <code>http://localhost:11434</code> by default.</p>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <strong>Build the MCP Server</strong>
+        Navigate to the MCP Server project and build it so the EXE is available for the Web API to spawn:
+        <div class="cmd">cd MCPServer\MCPServer</div>
+        <div class="cmd">dotnet build</div>
+        <p style="margin-top:8px;font-size:13px">The compiled EXE path is referenced in <code>Chat.cs</code> — update it to match your machine if needed (see <a href="#config" style="color:var(--accent)">Configuration</a>).</p>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <strong>(Optional) Inspect MCP tools</strong>
+        Run the MCP Inspector to browse registered tools and test them interactively:
+        <div class="cmd">npx @modelcontextprotocol/inspector dotnet run</div>
+        <p style="margin-top:8px;font-size:13px">Run this from inside <code>MCPServer\MCPServer\</code>. The inspector opens a browser UI showing all available tools.</p>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <strong>Run the Web API</strong>
+        <div class="cmd">cd WebAPI\MediumWebAPI</div>
+        <div class="cmd">dotnet run</div>
+        <p style="margin-top:8px;font-size:13px">The API starts on <code>https://localhost:7101</code>. Swagger UI is available at <code>https://localhost:7101/swagger</code>.</p>
+      </div>
+    </div>
+
+    <div class="setup-step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <strong>Run the Angular frontend</strong>
+        <div class="cmd">cd Frontend\chat-ui</div>
+        <div class="cmd">npm install</div>
+        <div class="cmd">ng serve</div>
+        <p style="margin-top:8px;font-size:13px">Open <code>http://localhost:4200</code> in your browser. Use <code>Frontend\chat-lama</code> for the plain Ollama variant (port 4300).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIGURATION -->
+  <section id="config">
+    <h2>Configuration Notes</h2>
+    <p>There is no <code>.env</code> file. The following values are hardcoded and must be changed manually if your setup differs:</p>
+
+    <div class="config-row">
+      <div class="cfg-key">MCPServer EXE path</div>
+      <div class="cfg-val"><code>C:\Users\riaz.khan\Desktop\MCPChatBot\MCPServer\MCPServer\bin\Debug\net10.0\MCPServer.exe</code></div>
+      <div class="cfg-note">File: <code>WebAPI/MediumWebAPI/Controllers/Chat.cs</code> — <code>TransportOptions["command"]</code>. Update this to the actual output path of your MCP Server build.</div>
+    </div>
+
+    <div class="config-row">
+      <div class="cfg-key">Ollama URL</div>
+      <div class="cfg-val"><code>http://localhost:11434/</code></div>
+      <div class="cfg-note">File: <code>WebAPI/MediumWebAPI/Controllers/Chat.cs</code> and <code>ChatWithOutMcp.cs</code> — <code>OllamaChatClient</code> constructor.</div>
+    </div>
+
+    <div class="config-row">
+      <div class="cfg-key">LLM Model</div>
+      <div class="cfg-val"><code>llama3.2:3b</code></div>
+      <div class="cfg-note">Files: both controllers. Change to any Ollama-compatible model that supports function-calling (e.g. <code>qwen2.5-coder:7b</code> — already present as a commented-out option).</div>
+    </div>
+
+    <div class="config-row">
+      <div class="cfg-key">CORS Origins</div>
+      <div class="cfg-val"><code>http://localhost:4200</code> &nbsp; <code>http://localhost:4300</code> &nbsp; <code>http://localhost:60309</code></div>
+      <div class="cfg-note">File: <code>WebAPI/MediumWebAPI/Program.cs</code> — <code>policy.WithOrigins(...)</code>. Add or change ports if you serve the Angular app elsewhere.</div>
+    </div>
+
+    <div class="config-row">
+      <div class="cfg-key">Services base URL</div>
+      <div class="cfg-val"><code>https://localhost:7162</code></div>
+      <div class="cfg-note">File: <code>MCPServer/MCPServer/Tools/Services.cs</code>. Used by <code>CreateProjectAsync</code> and <code>RegisterAsync</code> — future MCP tools that call back into an external project management API.</div>
+    </div>
+
+    <h3>Tech Stack Versions</h3>
+    <div class="table-wrap" style="margin-top:10px">
+      <table>
+        <thead>
+          <tr><th>Package</th><th>Version</th><th>Used In</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>ModelContextProtocol</code></td><td>0.1.0-preview.4</td><td>MCPServer + WebAPI</td></tr>
+          <tr><td><code>Microsoft.Extensions.AI.Ollama</code></td><td>9.3.0-preview</td><td>WebAPI</td></tr>
+          <tr><td><code>SpreadsheetGear</code></td><td>9.3.68</td><td>MCPServer</td></tr>
+          <tr><td><code>Swashbuckle.AspNetCore</code></td><td>6.6.2</td><td>WebAPI</td></tr>
+          <tr><td><code>Angular</code></td><td>21</td><td>Frontend</td></tr>
+          <tr><td><code>TypeScript</code></td><td>~5.9.2</td><td>Frontend</td></tr>
+          <tr><td><code>rxjs</code></td><td>7.8</td><td>Frontend</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // Highlight active sidebar link on scroll
+  const sections = document.querySelectorAll('section[id], div[id="overview"]');
+  const links    = document.querySelectorAll('nav a');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+
+  sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

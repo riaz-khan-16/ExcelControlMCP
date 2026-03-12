@@ -1,0 +1,115 @@
+.chat-container {
+  width: 420px;
+  height: 600px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  background: #f5f7fb;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  font-family: Arial, sans-serif;
+}
+/* Center everything on the page */
+body, html {
+  height: 100%;
+  margin: 0;
+}
+
+.page-center {
+  height: 100vh;
+  display: flex;
+  align-items: center;     /* vertical center */
+  justify-content: center; /* horizontal center */
+  background: #eef2ff;     /* optional background */
+}
+
+
+/* Header */
+.chat-header {
+  padding: 14px;
+  background: #4f46e5;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 12px 12px 0 0;
+}
+
+/* Messages area */
+.chat-body {
+  flex: 1;
+  padding: 12px;
+  overflow-y: auto;
+}
+
+/* Message rows */
+.message {
+  display: flex;
+  margin-bottom: 10px;
+  align-items: flex-end;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.bot-message {
+  justify-content: flex-start;
+}
+
+/* Avatar */
+.avatar {
+  font-size: 18px;
+  margin: 0 6px;
+}
+
+/* Chat bubble */
+.bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 16px;
+  line-height: 1.4;
+  font-size: 14px;
+}
+
+/* User bubble */
+.user-message .bubble {
+  background: #4f46e5;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* Bot bubble */
+.bot-message .bubble {
+  background: #e5e7eb;
+  color: #111;
+  border-bottom-left-radius: 4px;
+}
+
+/* Input area */
+.chat-input {
+  display: flex;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+  background: white;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.chat-input button {
+  margin-left: 10px;
+  padding: 10px 16px;
+  border-radius: 20px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  background: #4338ca;
+}
